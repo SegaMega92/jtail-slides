@@ -1492,7 +1492,6 @@ class RevenueComparison {
     this.lanes = [...chart.querySelectorAll('[data-lane]')].map(group => {
       const ledger = chart.querySelector('[data-ledger="'+group.dataset.lane+'"]');
       return {
-        start: group.dataset.lane === 'shop' ? 480 : 1500,
         body: group.querySelector('.econ-body'),
         label: group.querySelector('.econ-number'),
         detail: ledger.querySelector('.econ-detail'),
@@ -1508,7 +1507,14 @@ class RevenueComparison {
     });
     this.stepInterval = 1000;
     this.stepDuration = 800;
-    this.duration = Math.max(...this.lanes.map(lane => lane.start + (lane.steps.length - 1) * this.stepInterval + this.stepDuration));
+    // Follow the columns from left to right, with a pause after each subtotal.
+    const lanePause = 450;
+    let nextStart = 480;
+    for (const lane of this.lanes) {
+      lane.start = nextStart;
+      this.duration = lane.start + (lane.steps.length - 1) * this.stepInterval + this.stepDuration;
+      nextStart = this.duration + lanePause;
+    }
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     this.active = false;
     this.elapsed = 0;
@@ -1527,11 +1533,12 @@ class RevenueComparison {
       let settledFees = 0;
       lane.steps.forEach((step, index) => {
         const elapsed = time - (lane.start + index * this.stepInterval);
-        const progress = Math.max(0, Math.min(1, (elapsed - 240) / 560));
+        const cutDelay = 240;
+        const progress = Math.max(0, Math.min(1, (elapsed - cutDelay) / (this.stepDuration - cutDelay)));
         const eased = progress * progress * (3 - 2 * progress);
         balance -= step.amount * eased;
         // Once the slice is opaque, its pixels replace the matching top of the bar.
-        if (elapsed >= 240) solid -= step.amount;
+        if (elapsed >= cutDelay) solid -= step.amount;
         if (progress === 1) settledFees += step.amount;
         const cutting = elapsed >= 0 && progress < 1;
         step.event.setAttribute('opacity', cutting ? 1 : 0);
