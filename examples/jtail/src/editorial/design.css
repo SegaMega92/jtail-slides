@@ -1,6 +1,6 @@
 /* Campaign pages and product explanations share a 64 px outer margin. */
 :root{--paper:#f2f2eb;--ink:#101210;--forest:#0a3026;--stage-bg:#101210}
-.cover .brand{left:72px;top:49px;width:202px;height:63px;z-index:4}
+.cover .brand{left:76px;top:49px;width:202px;height:auto;z-index:4}
 .brand-mark{position:absolute;right:64px;top:50px;width:54px;height:54px;z-index:4}
 .slide .meta{top:65px;right:65px;font-size:22px;line-height:1;letter-spacing:-.035em;z-index:4}
 .slide h1,.slide h2{font-weight:355;letter-spacing:-.077em}

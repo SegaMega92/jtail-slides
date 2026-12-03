@@ -43,9 +43,9 @@ assets['packing']=uri(p/'packing.jpg','image/jpeg')
 assets['loop']=(p/'illustrations/loop.js').read_text(encoding='utf-8')
 for nm in ['oil','calming','retinal']:assets[nm]=uri(kit/f'photos/{nm}.jpg','image/jpeg')
 assets['machine']=re.sub(r'@@(oil|calming|retinal)@@',lambda m:assets[m[1]],(p/'illustrations/figure.svg').read_text(encoding='utf-8'))
-white_logo=(kit/'brand/jtail-on-dark.svg').read_text(encoding='utf-8').replace('#ECFF19','#FFFFFF')
-assets['whiteLogo']='<img class="brand" alt="Jtail" src="data:image/svg+xml;base64,'+b64encode(white_logo.encode()).decode()+'">'
-assets['brandMark']='<img class="brand-mark" src="'+uri(kit/'brand/mark.svg','image/svg+xml')+'" alt="Jtail">'
+assets['coverLogo']='<img class="brand" alt="Jtail" src="'+uri(kit/'brand/jtail-on-dark.svg','image/svg+xml')+'">'
+for key, filename in [('brandMark', 'mark.svg'), ('brandMarkOnDark', 'mark-on-dark.svg')]:
+ assets[key]='<img class="brand-mark" src="'+uri(kit/'brand'/filename,'image/svg+xml')+'" alt="Jtail">'
 for nm in ['store','warehouse','users','package','receipt','arrow-right','arrow-left','pencil','credit-card']:
  assets['i-'+nm]='<span aria-hidden="true" class="pix" style="--pix:url('+uri(p/f'editorial/figma-icons/{nm}.svg','image/svg+xml')+')"></span>'
 s=re.sub(r'@@([\w-]+)@@',lambda m:assets[m[1]],s)
