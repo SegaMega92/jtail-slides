@@ -1,0 +1,117 @@
+/* Campaign pages and product explanations share a 64 px outer margin. */
+:root{--paper:#f2f2eb;--ink:#101210;--forest:#0a3026;--stage-bg:#101210}
+.cover .brand{left:72px;top:49px;width:202px;height:63px;z-index:4}
+.brand-mark{position:absolute;right:64px;top:50px;width:54px;height:54px;z-index:4}
+.slide .meta{top:65px;right:65px;font-size:22px;line-height:1;letter-spacing:-.035em;z-index:4}
+.slide h1,.slide h2{font-weight:355;letter-spacing:-.077em}
+.scene-photo{object-fit:cover;position:absolute;display:block}
+.button{border-radius:7px;font-size:28px;padding:20px 27px;min-height:72px}
+.button .pix{margin-left:12px}
+.cover{--slide-bg:#000;--fg:white;background:black}
+.cover .copy{left:76px;top:348px;width:792px;color:white}
+.cover h1{font-size:119px;line-height:.97}
+.cover .lead{max-width:742px;font-size:35px;color:white;line-height:1.3;margin-top:43px;letter-spacing:-.035em}
+.cover .import-machine{left:auto;right:16px;top:52%;width:1170.7px}
+
+.network{--slide-bg:#5433eb;--fg:#fff;--caption:#ccc2fa;background:var(--slide-bg)}
+.network .meta,.network .lead,.network .metrics p{color:var(--caption)}
+.network .order-network{position:absolute;left:-13px;top:50%;transform:translateY(-50%);width:864px;height:auto;overflow:visible}
+.order-network .net-mirror{--kiosk-side:#e0e5dd;--kiosk-front:#d1d8d0}
+.order-network .net-store.sending{--shop-sign:#ecff19;--awning-stripe:#d9e7b3;--emitter:white}
+.order-network .order-route.sending{stroke:#e7e2ff;stroke-width:1.16}
+.network .copy{left:910px;top:120px;width:940px}
+.network h2{font-size:106px;line-height:.96}
+.network .lead{width:850px;font-size:34px;margin-top:32px}
+.network .metrics{left:910px;right:65px;bottom:78px;gap:20px}
+.metrics div{min-width:0;flex:1}.network .metrics div{background:#6647ee;border-radius:20px;padding:20px 26px 26px}.network .metrics strong{font-size:109px;font-weight:380;color:var(--fg)}.metrics p{font-size:26px;max-width:420px}
+.stock{--slide-bg:#f2f2f0;color:#181916;background:var(--slide-bg)}
+.stock h2{position:absolute;left:64px;top:82px;font-size:98px;line-height:.99}
+.stock-intro{position:absolute;left:68px;right:64px;top:208px;font-size:32px;font-weight:365;line-height:1.28;letter-spacing:-.035em;color:#585b55}
+.warehouse-map{position:absolute;left:64px;top:349px;width:1792px;height:510px}
+.warehouse-routes{position:absolute;inset:0;width:100%;height:100%}
+.warehouse-sources{position:absolute;left:42px;top:30px;width:414px}
+.order-source,.warehouse-hub,.warehouse-buyers{display:flex;align-items:center;gap:19px;padding:12px 19px;color:#181916;border:1.5px solid #d6d8d2;border-radius:22px;background:#fff;font-size:31px;line-height:1.12;letter-spacing:-.035em;font-weight:450}
+.order-source{height:80px}
+.order-source+.order-source{margin-top:22px}
+.warehouse-sources p{height:24px;font-size:22px;line-height:24px;color:#60655c;margin:20px 0 12px 2px}
+.warehouse-mark{display:grid;place-items:center;flex:none;width:55px;height:55px;object-fit:cover;border-radius:50%;background:#45464a}
+.warehouse-mark .pix{width:57%;height:57%}
+.own .warehouse-mark{background:#ecff19;color:#131411}
+.warehouse-hub,.warehouse-buyers{position:absolute;justify-content:center;top:189px;height:134px}
+.warehouse-hub{left:848px;width:318px;transition:border-color .22s}
+.receiving .warehouse-hub{border-color:#84947a}
+.warehouse-hub img{width:74px;height:74px;border-radius:17px}
+.warehouse-buyers{left:1382px;width:374px;gap:16px}
+.buyer-portraits{display:flex;align-items:center;flex:none}
+.buyer-portraits i{width:64px;height:64px;border:3px solid white;border-radius:50%;background:var(--portraits) left center / 300% 100% no-repeat}
+.buyer-portraits i+i{margin-left:-20px}
+.buyer-portraits i:nth-child(2){background-position:center}
+.buyer-portraits i:last-child{background-position:right center}
+.warehouse-map strong{font:inherit}
+.shipment-label{position:absolute;left:1170px;top:209px;width:201px;text-align:center;font-size:24px;color:#60655c}
+.shipping-marks{display:inline-flex;align-items:center}
+.shipping-marks img{display:block;width:54px;height:54px;border-radius:50%;border:3px solid #f2f2f0;background:white;box-sizing:border-box}
+.shipping-marks img+img{margin-left:-11px}
+.stock-foot{display:flex;align-items:center;gap:18px;position:absolute;left:64px;bottom:68px;color:#585c54;font-size:26px;letter-spacing:-.025em;font-weight:370}
+@media print{.warehouse-routes circle{display:none}.stock{print-color-adjust:exact}}
+.checkout{background:#101410;--fg:#f5f5e9}
+.packing-frame{position:absolute;inset:0 auto 0 0;width:45%;overflow:hidden}
+.packing-frame .scene-photo{inset:0;width:100%;height:100%;transform:scale(1.16);transform-origin:left 78%}
+.checkout .copy{left:938px;right:64px;top:235px}
+.checkout h2{font-size:85px;line-height:1.025;text-wrap:balance}
+.checkout-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;padding:0;margin:85px 0 0}
+.checkout-steps li{position:relative}
+.checkout-steps li:not(:last-child)::after{content:"";position:absolute;left:73px;right:0;top:24px;height:1px;background:#748074}
+.checkout-steps li:not(:last-child)::before{content:"";position:absolute;right:0;top:20px;width:9px;height:9px;border-top:1.5px solid #748074;border-right:1.5px solid #748074;transform:rotate(45deg)}
+.checkout-steps .pix{display:block;width:48px;height:48px;color:var(--lime)}
+.checkout-steps h3{margin:23px 0 8px;font-size:30px;line-height:1.14;font-weight:490;letter-spacing:-.045em}
+.checkout-steps p{font-size:23px;line-height:1.3;font-weight:350;letter-spacing:-.025em;color:#b9c0b7}
+.fee{background:#f2f3ec;--fg:#16241d}
+.fee h2{position:absolute;left:76px;top:104px;font-size:104px}
+.fee-formula{position:absolute;left:76px;top:334px;display:flex;align-items:flex-start;gap:54px}
+.fee-formula strong{display:block;font-weight:400;font-size:150px;line-height:1;letter-spacing:-.078em;white-space:nowrap}
+.fee-formula span{display:block;margin-top:14px;font-size:37px;font-weight:370;letter-spacing:-.045em}
+.fee-plus{align-self:flex-start;margin-top:44px;display:grid;place-items:center;width:64px;height:64px;background:#c6b7ee;color:#15231b;border-radius:50%;font:400 52px/1 Geologica;letter-spacing:0}
+.fee-terms p{text-wrap:balance}
+.fee-terms{position:absolute;left:80px;top:692px;width:980px;display:grid;gap:24px;color:#39483e;font-size:35px;font-weight:370;line-height:1.32;letter-spacing:-.036em}
+.fee-receipt{position:absolute;right:64px;top:50%;transform:translateY(-50%);width:705px;height:auto}
+@media screen and (prefers-reduced-motion:no-preference){
+ html:not(.launch-static) .fee.active .fee-slip-motion{transform-box:fill-box;animation:fee-reveal .95s cubic-bezier(.22,.72,.28,1) both}
+}
+@keyframes fee-reveal{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+
+.compare{--slide-bg:#121412;--fg:#eff2e8}
+.compare h2{left:64px;top:82px;right:155px;width:auto;font-size:72px;font-weight:310;letter-spacing:-.045em;line-height:1.06;color:#dfe2da}
+.economics-chart{position:absolute;left:64px;top:241px;width:1792px;overflow:visible;font-family:Geologica,sans-serif;fill:var(--fg)}
+.compare .meta{color:#a0a59c;font-weight:320}
+.econ-outline{fill:#1a1d19;stroke:none}
+.econ-body{fill:#b6bdae}.shop .econ-body{fill:#d7ea32}
+.econ-slice{fill:#ab99eb}
+.econ-balance{fill:#f0f2e9;font-size:80px;letter-spacing:-.045em;font-weight:430;font-variant-numeric:tabular-nums}
+.econ-lane.shop .econ-balance{fill:#ecff19}
+.econ-unit{font-size:33px;font-weight:310;letter-spacing:-.025em}
+.econ-name{fill:#d3d7cc;font-size:32px;font-weight:390;letter-spacing:-.03em}
+.econ-label{fill:#d9ded2;font-size:32px;font-weight:420;letter-spacing:-.03em}
+.econ-total{fill:#c3c8bc;font-size:26px;font-weight:330;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.econ-detail{font-size:24px;fill:#abb2a5;font-weight:320;letter-spacing:-.01em}
+.econ-entry{color:#afb7a8;fill:#ccd2c6;font-size:27px;font-weight:320;letter-spacing:-.018em}
+.econ-entry.deducting{fill:#eee9ff;color:#d9ceff;font-weight:440}
+.econ-deduction{font-weight:320;font-variant-numeric:tabular-nums;fill:inherit}
+
+
+
+.close{background:#0c2b22;--fg:#f5f5e9}
+.close .copy{left:76px;top:310px;width:760px}
+.close .copy h2{font-size:115px;line-height:.97}
+.close .lead{font-size:34px;line-height:1.32;width:716px;color:#d2dfd3;margin-top:40px}
+.launch-scene{position:absolute;right:210.25px;top:172px;width:616.5px;height:auto;overflow:visible}
+.arcade-game{font-family:ArcadePixel,monospace;image-rendering:pixelated;user-select:none}
+.arcade-stick,.arcade-stick-shadow{transform-origin:633px 756px}
+.launch-scene [role=button],.arcade-game [data-choice]{cursor:pointer}
+.launch-scene [role=button]:focus-visible{outline:3px solid #b89bea;outline-offset:5px}
+@media print{.arcade-game{display:none!important}}
+/* The original Pixelarticons are aligned on a 24-unit grid. */
+.import-arrow .pix{width:72px;height:72px;margin:0 auto}
+.node .pix{width:72px;height:72px}
+
+.button .pix,.deck-controls .pix,.editor .pix{width:24px;height:24px;vertical-align:middle}

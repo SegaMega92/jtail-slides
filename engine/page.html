@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title>
+<style>
+@@viewport@@
+@@brandStyle@@
+@@style@@
+</style>
+<!-- Geologica (OFL)
+@@fontLicense@@
+-->
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage">@@slides@@</main></div>
+<nav class="deck-controls" aria-label="Управление презентацией">
+<button id="prev" aria-label="Предыдущий слайд">←</button>
+<output id="counter" aria-live="polite"></output>
+<button id="next" aria-label="Следующий слайд">→</button>
+</nav>
+<div class="editor"><button id="edit" aria-label="Редактировать текст (E)">✎</button>
+<button class="save" id="save">Скачать HTML</button></div>
+<script>
+@@runtime@@
+@@motion@@
+new SlidePresentation();
+</script>
+</body></html>

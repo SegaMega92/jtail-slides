@@ -1,0 +1,15 @@
+* text=auto
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.svg text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+engine/presentation.js text eol=lf
+.agents/skills/impeccable/scripts/impeccable text eol=lf
+.agents/skills/impeccable/scripts/bin/** binary

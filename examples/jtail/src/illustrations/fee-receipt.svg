@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fee-receipt" viewBox="38 156 548 498" role="img" aria-labelledby="fee-receipt-title fee-receipt-desc">
+  <title id="fee-receipt-title">Пример расчёта за месяц</title>
+  <desc id="fee-receipt-desc">При выручке 10 миллионов рублей комиссия составляет 900 тысяч рублей. Вместе с абонентской платой за месяц получается 915 900 рублей.</desc>
+  <defs>
+    <path id="fee-slip" d="M88 197H536V588l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8l-8 8-8-8V197Z"/>
+  </defs>
+  <g transform="rotate(2 312 397)" stroke-linejoin="round">
+      <g class="fee-slip-motion">
+        <use href="#fee-slip" fill="#ccd0c5" transform="translate(5 7)"/>
+        <use href="#fee-slip" fill="#fffef6" stroke="#adb5a7" stroke-width="1.2"/>
+        <g fill="#15231b" font-family="Geologica,sans-serif">
+          <text x="114" y="269" font-size="37" font-weight="520" letter-spacing="-1.8">Пример за месяц</text>
+          <g font-size="22" font-weight="360">
+            <text x="115" y="330">Выручка</text><text x="509" y="330" text-anchor="end">10 000 000 ₽</text>
+            <path d="M115 351h394" stroke="#969d90" stroke-dasharray="5 6"/>
+            <text x="115" y="395">Комиссия 9%</text><text x="509" y="395" text-anchor="end">900 000 ₽</text>
+            <text x="115" y="434">Абонентская плата</text><text x="509" y="434" text-anchor="end">15 900 ₽</text>
+          </g>
+          <path d="M115 463h394" stroke="#969d90" stroke-dasharray="5 6"/>
+          <rect x="106" y="484" width="411" height="64" rx="2" fill="#e6f99c"/>
+          <text x="119" y="526" font-size="22" font-weight="480">Итого</text><text x="505" y="530" text-anchor="end" font-size="40" font-weight="530" letter-spacing="-1.6">915 900 ₽</text>
+        </g>
+      </g>
+  </g>
+</svg>

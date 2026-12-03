@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jtail Slides"
+  short_description: "Фирменные HTML-презентации, сцены и сборка для передачи"
+  default_prompt: "Используй $jtail-slides, чтобы собрать презентацию для встречи с продавцом."

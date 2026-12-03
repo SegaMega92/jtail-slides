@@ -1,0 +1,48 @@
+@font-face{font-family:"Mivori Manrope";src:url('@@import-manrope-latin@@') format('woff2');font-weight:200 800}
+@font-face{font-family:"Mivori Manrope";src:url('@@import-manrope-cyrillic@@') format('woff2');font-weight:200 800;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+.transfer{--slide-bg:#f2f2f0;color:#181916;background:var(--slide-bg)}
+.transfer h2{position:absolute;left:64px;top:82px;font-size:98px;line-height:.99}
+.transfer-intro{position:absolute;left:68px;top:208px;right:68px;font-size:32px;font-weight:365;line-height:1.28;letter-spacing:-.035em;color:#5c5d59}
+.import-scene{position:absolute;left:64px;right:64px;top:365px;display:grid;grid-template-columns:690px 142px 1fr;align-items:center;letter-spacing:-.025em}
+.import-table h3{font-size:34px;line-height:1.1;font-weight:510;letter-spacing:-.045em;margin-bottom:18px}
+.import-tableHead,.import-row{display:grid;align-items:center;column-gap:16px;padding:0 18px}
+.import-tableHead{grid-template-columns:24px 1fr auto;height:45px;font-size:21px}
+.import-row{grid-template-columns:24px 39px 1fr auto;background:white;border-radius:9px;height:64px;margin:6px 0;font-size:24px;font-weight:450}
+.import-thumb{width:39px;height:48px;object-fit:cover;border-radius:5px}
+.import-row small,.import-tableHead small{color:#676863;font-size:18px;font-weight:400}
+.import-row[data-muted=true]{color:#686964}
+.import-tick{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid #92938e;border-radius:6px;color:white;background:white}
+.import-tick svg{width:20px;height:20px;opacity:0}
+.import-tick[data-filled=true]{background:#171815;border-color:#171815}
+.import-tick[data-filled=true] svg{opacity:1}
+.import-scene:is([data-phase=partial],[data-phase=loading],[data-phase=shop]) [data-target=all] svg{display:none}
+.import-scene:is([data-phase=partial],[data-phase=loading],[data-phase=shop]) [data-target=all]::after{content:"";width:12px;height:2px;background:white}
+.import-actions{text-align:right;margin-top:18px}
+.import-importButton{border:0;border-radius:10px;min-width:235px;padding:14px 22px;background:#171815;color:white;font-size:22px;font-weight:500;transition:transform .16s}
+.import-importButton:disabled{background:#dfdfda;color:#585953;cursor:default}
+.import-scene[data-phase=loading] .import-importButton{background:#171815;color:white;transform:scale(.97)}
+.import-connector{display:grid;place-items:center;color:#696b64}
+.import-store{padding:0 28px 28px;border-radius:20px;background:white;box-shadow:0 10px 28px -22px #25282355}
+.import-nav{height:76px;border-bottom:1px solid #e6e5df;display:flex;align-items:center;justify-content:space-between}
+.import-nav svg{width:25px;height:25px}
+.import-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:20px;font-family:"Mivori Manrope",sans-serif}
+.import-photo{height:323px;border-radius:12px;background:#eeeee9}
+.import-picture{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;transform-origin:top left}
+.import-caption{margin-top:10px;font-size:22px;line-height:1.28;position:relative}
+.import-caption strong,.import-caption span{display:block}
+.import-caption span{font-size:20px;margin-top:4px;color:#585953}
+.import-scene[data-shop=false] .import-picture,.import-scene[data-shop=false] .import-caption>*{opacity:0}
+.import-scene[data-shop=false] .import-caption::before,.import-scene[data-shop=false] .import-caption::after{content:"";position:absolute;left:0;height:9px;border-radius:8px;background:#e5e5df}
+.import-caption::before{top:6px;width:65%}.import-caption::after{top:33px;width:35%}
+@media screen and (prefers-reduced-motion:no-preference){
+  .transfer.active .import-scene[data-shop=false] .import-product{
+    animation:import-skeleton-pulse 2.4s ease-in-out infinite;
+    animation-delay:calc(var(--slot) * 180ms);
+  }
+  @keyframes import-skeleton-pulse{
+    0%,80%,100%{opacity:1}
+    40%{opacity:.52}
+  }
+}
+.import-pointer{position:absolute;left:0;top:0;width:31px;height:31px;pointer-events:none;opacity:0;transition:transform .46s cubic-bezier(.3,0,.15,1),opacity .2s}
+@media print{.transfer{print-color-adjust:exact}.import-pointer{display:none}}

@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jtail · Каталог иконок</title>
+<style>
+@font-face{font-family:Geologica;src:url('../fonts/Geologica.woff2');font-weight:100 900}
+:root{font-family:Geologica,system-ui,sans-serif;background:#f2f2f0;color:#17231c;color-scheme:light}
+*{box-sizing:border-box}body{max-width:1600px;padding:clamp(20px,4vw,70px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}header img{width:42px}
+h1{font-size:clamp(32px,4.6vw,64px);font-weight:440;letter-spacing:-.06em;margin:.2em 0 .55em}
+.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+input,select{font:inherit;color:inherit;padding:12px 14px;background:white;border:1px solid #c0c7bf;border-radius:8px}
+input{width:min(100%,360px)}output{font-size:14px;color:#4d594f}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+li{min-width:0;background:#fff;padding:12px;border-radius:10px;display:flex;flex-direction:column}
+.art{height:88px;display:grid;place-items:center;background:#eee;border-radius:5px;background-image:linear-gradient(45deg,#d6dad6 25%,transparent 25%,transparent 75%,#d6dad6 75%),linear-gradient(45deg,#d6dad6 25%,transparent 25%,transparent 75%,#d6dad6 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.art img{width:44px;height:44px;object-fit:contain}.name{font-size:15px;font-weight:520;overflow-wrap:anywhere;margin:12px 0 4px}
+small,a{font-size:12px;color:#47574c}footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:14px}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6e55a4;outline-offset:2px}
+</style></head><body>
+<header><h1>Иконки презентации</h1><img alt="Jtail" src="../brand/mark.svg"></header>
+<div class="filters"><input id="query" type="search" aria-label="Поиск по иконкам" placeholder="Название, вариант или ID"><select id="section" aria-label="Раздел Figma"><option value="">Оба раздела Figma</option><option value="pixelarticons">Pixelarticons</option><option value="best-practices">Best practices</option></select><output id="count" aria-live="polite"></output></div>
+<ul id="cards" aria-label="Иконки"></ul>
+<template id="card"><li><a class="art"><img alt="" loading="lazy"></a><p class="name"></p><small></small><footer><a class="svg">Открыть SVG</a><a class="source" target="_blank" rel="noopener">Figma ↗</a></footer></li></template>
+<script id="index" type="application/json">@@index@@</script><script>
+const library=JSON.parse(document.querySelector('#index').textContent);
+const grid=document.querySelector('#cards'),query=document.querySelector('#query'),section=document.querySelector('#section');
+function render(){
+  const q=query.value.toLowerCase().trim();
+  const list=library.filter(x=>(!section.value||section.value===x.section)&&[x.name,x.id,x.variant,x.example||''].join(' ').toLowerCase().includes(q));
+  const fragment=document.createDocumentFragment();
+  for(const item of list){
+    const node=document.querySelector('#card').content.cloneNode(true);
+    const name=item.name,info=[item.example||'Pixelarticons',item.variant,item.width+' × '+item.height].join(' · ');
+    node.querySelector('.name').textContent=name;node.querySelector('small').textContent=info;
+    const art=node.querySelector('.art');art.href=item.file;art.setAttribute('aria-label',name+' — SVG');
+    node.querySelector('img').src=item.file;node.querySelector('.svg').href=item.file;
+    node.querySelector('.source').href=item.source;fragment.append(node);
+  }
+  grid.replaceChildren(fragment);
+  document.querySelector('#count').value=list.length?'Найдено: '+list.length:'Совпадений нет';
+}
+query.addEventListener('input',render);section.addEventListener('change',render);render();
+</script></body></html>

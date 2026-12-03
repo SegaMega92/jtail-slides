@@ -1,0 +1,8 @@
+{
+  "initScenes": "  this.importLoop=new CatalogImport();this.comparison=new RevenueComparison();\n",
+  "initArcade": "  this.arcade=new ShopArcade(document.querySelector('.launch-scene'));\n",
+  "showScenes": "this.arcade.show(this.slides[this.current].classList.contains(\"close\"));this.importLoop.show(this.current);showStock(this.slides[this.current].classList.contains('stock'));this.comparison.show(this.slides[this.current].classList.contains('compare'));",
+  "legacyFields": "   // Earlier versions had one or two editable notes after the economics title.\n   const removed=data.length-this.fields.length;\n   if(legacy&&(removed===1||removed===2)){\n    const title=document.querySelector('.compare h2');\n    data.splice(this.fields.indexOf(title)+1,removed);\n   }\n   if(legacy){\n    const deliveryField=this.fields.indexOf(document.querySelector('.fee-delivery'));\n    if(data[deliveryField]==='В тариф входят витрина, приём оплаты, чеки, CRM и аналитика. Доставку продавец оплачивает по тарифу службы доставки.')data[deliveryField]=null;\n    const closingTitle=this.fields.indexOf(document.querySelector('.close h2'));\n    if(data[closingTitle]?.replace(/\\s+/g,' ').trim()==='Подключите свой магазин')data[closingTitle]=null;\n    if(data[closingTitle+1]==='Оставьте заявку. Команда Jtail свяжется с вами, уточнит каталог и склады и подготовит подключение.')data[closingTitle+1]=null;\n   }\n",
+  "storageName": "jtail-service-v1",
+  "downloadName": "Jtail-presentation.html"
+}
