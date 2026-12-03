@@ -19,10 +19,10 @@ async function check() {
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('.slide.active h1').count(), 1);
       await page.keyboard.press('ArrowRight');
-      assert.equal(await page.locator('#counter').inputValue(), '2 / 2');
+      assert.equal(await page.locator('#counter').textContent(), '2 / 2');
       assert.equal(await page.locator('.slide.active figure img').evaluate(img => img.complete && img.naturalWidth > 0), true);
       await page.keyboard.press('Home');
-      assert.equal(await page.locator('#counter').inputValue(), '1 / 2');
+      assert.equal(await page.locator('#counter').textContent(), '1 / 2');
     }
     await page.goto(local('library/icons/index.html'));
     const entries = JSON.parse(fs.readFileSync(path.join(root,'library/icons/index.json'),'utf8'));
