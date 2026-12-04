@@ -13,7 +13,7 @@ python3 tools/build.py build clean-demo
 python3 tools/verify.py dist/clean-demo.html
 ```
 
-Проверка пересобирает восемь слайдов в dist/jtail.html и сравнивает байты с examples/jtail/presentation.html. Для утверждённой версии SHA-256 равен `d32363717b2852626550bf8781ab118103005676bc4633d9519c6893edcc818e`. Также собирается базовый шаблон, проверяются HTML- и CSS-ресурсы, SVG-файлы, подписи двух разделов Figma и соответствие галереи индексу.
+Проверка пересобирает восемь слайдов в dist/jtail.html и сравнивает байты с examples/jtail/presentation.html. Для утверждённой версии SHA-256 равен `32560e520ef625e6dd0e3abc6fa0b8553afcf65e3d272d53f3e6318494e36b45`. Также собирается базовый шаблон, проверяются HTML- и CSS-ресурсы, SVG-файлы, подписи двух разделов Figma и соответствие галереи индексу.
 
 ## В браузере
 
