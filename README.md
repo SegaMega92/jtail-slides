@@ -1,6 +1,17 @@
 # Jtail Slides
 
-Набор для создания фирменных HTML-презентаций Jtail. Начать можно с [готовой презентации](examples/jtail/presentation.html), [обзора восьми слайдов](examples/jtail/overview.jpg) или [каталога иконок с поиском](library/icons/index.html). Распакуй архив целиком. HTML-файлы открываются обычным браузером.
+Набор для создания фирменных HTML-презентаций Jtail. В нём собраны гайд для команды, навык Codex, эталонная презентация и библиотека материалов.
+
+## С чего начать
+
+Скачайте репозиторий через **Code → Download ZIP**, распакуйте папку и откройте нужный HTML в браузере. Готовые презентации можно смотреть офлайн.
+
+| Что хотите сделать | Что открыть |
+|---|---|
+| Разобраться в правилах Jtail | [Визуальный гайд](docs/visual-guide.html) — 21 слайд о цвете, типографике, иллюстрациях, схемах и сборке |
+| Подобрать компоновку | [12 примеров в полный размер](docs/slide-examples.html) |
+| Посмотреть, как выглядит презентация для встречи | [Эталонная презентация](examples/jtail/presentation.html) или [обзор восьми слайдов](examples/jtail/overview.jpg) |
+| Найти или добавить материалы | [Каталог иконок](library/icons/index.html) и [инструкция по пополнению](docs/materials.md) |
 
 ## Создать презентацию
 
@@ -20,6 +31,7 @@ python3 tools/build.py build partner-demo
 | Раздел | Что внутри |
 |---|---|
 | [examples/jtail](examples/jtail/) | Утверждённая презентация, её редактируемые источники, обзор и анимированный финал |
+| [decks/visual-guide](decks/visual-guide/) | Исходники визуального гайда. Команда `python3 tools/build.py build visual-guide` собирает его в `dist/visual-guide.html` |
 | [starter](starter/) и [engine](engine/) | Чистый пример с двумя слайдами, общий контроллер показа, брендовые стили и печать |
 | [.agents/skills](.agents/skills/) | Управляющий jtail-slides и локальные frontend-slides, diagram-design, impeccable |
 | [library](library/) | Логотипы, паттерны, фотографии, примеры UI, три шрифтовых семейства и SVG из обеих секций Figma |
